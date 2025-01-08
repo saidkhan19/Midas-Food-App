@@ -1,0 +1,147 @@
+@use "../../../styles/mixins";
+@use "../../../styles/media";
+
+.footer {
+  background-color: var(--clr-black);
+}
+
+.footerContainer {
+  padding-top: 50px;
+  padding-bottom: 30px;
+
+  @include mixins.mainContainer;
+
+  @include media.layout(phone) {
+    padding-block: 29px;
+  }
+}
+
+.footerMain {
+  display: flex;
+  align-items: baseline;
+
+  @include media.layout(tablet-small) {
+    flex-wrap: wrap;
+    row-gap: 30px;
+  }
+
+  @include media.layout(phone) {
+    row-gap: 20px;
+
+    .logo {
+      width: 116px;
+    }
+  }
+}
+
+.footerLinks {
+  margin-left: clamp(50px, 6vw, 118px);
+  display: flex;
+  gap: clamp(30px, 3.2vw, 50px);
+  font-size: 12px;
+
+  a {
+    white-space: nowrap;
+    color: var(--clr-white);
+    text-decoration: underline;
+  }
+
+  @include media.layout(tablet-small) {
+    order: 1;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  @include media.layout(phone) {
+    display: block;
+    columns: 2;
+    column-gap: 0;
+
+    > li:nth-child(even) {
+      margin-top: 16px;
+    }
+  }
+}
+
+.footerContacts {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 29px;
+
+  &Phone {
+    white-space: nowrap;
+    color: var(--clr-white);
+    text-decoration: none;
+    font-size: 20px;
+    font-style: normal;
+  }
+
+  &Email {
+    color: var(--clr-white);
+    text-decoration: underline;
+    font-size: 12px;
+    font-style: normal;
+  }
+
+  @include media.layout(phone) {
+    margin-left: 0;
+    width: 100%;
+    gap: 0;
+
+    &Phone {
+      font-size: 15px;
+      flex: 1;
+    }
+    &Email {
+      font-size: 11px;
+      flex: 1;
+    }
+  }
+}
+
+.footerBottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+
+  @include media.layout(tablet-small) {
+    flex-wrap: wrap;
+    row-gap: 23px;
+  }
+
+  @include media.layout(phone) {
+    row-gap: 17px;
+    font-size: 11px;
+  }
+}
+
+.footerLinksLegal {
+  display: flex;
+  gap: 18px 50px;
+
+  a {
+    white-space: nowrap;
+    color: var(--clr-white);
+    text-decoration: underline;
+  }
+
+  @include media.layout(tablet-small) {
+    width: 100%;
+  }
+
+  @include media.layout(phone) {
+    flex-wrap: wrap;
+  }
+}
+
+.footerDivider {
+  width: 100%;
+  margin: 35px 0;
+  border: none;
+  border-top: 1px solid var(--clr-ghost-25);
+
+  @include media.layout(phone) {
+    margin: 20px 0;
+  }
+}

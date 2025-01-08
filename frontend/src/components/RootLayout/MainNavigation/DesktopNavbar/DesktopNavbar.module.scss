@@ -1,0 +1,73 @@
+.desktopNavbarList {
+  display: flex;
+  gap: 42px;
+
+  > li {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.navbarLink,
+.dropdownLink {
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--clr-white);
+  transition: color 200ms ease-out;
+
+  &:hover {
+    color: var(--clr-accent);
+  }
+}
+
+.navbarLink {
+  text-transform: uppercase;
+  font-size: 12px;
+
+  &[aria-expanded="true"] {
+    color: var(--clr-accent);
+  }
+}
+
+.dropdownLink {
+  font-size: 17px;
+}
+
+.dropdownContainer {
+  position: relative;
+}
+
+.dropdownButton {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.dropdownIcon {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transition: transform 300ms ease-out;
+  transform: translate(150%, -50%);
+
+  &.rotate180 {
+    transform: translate(150%, -50%) rotate(180deg);
+  }
+}
+
+.dropdownMenu {
+  padding: 20px;
+  position: absolute;
+  top: calc(100% + 20px);
+  left: -15px;
+  background-color: var(--clr-black);
+}
+
+.dropdownItem:not(:first-child) {
+  margin-top: 18px;
+}

@@ -1,0 +1,23 @@
+@use "../../styles/media";
+
+.container {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  background: radial-gradient(
+    circle at 5% 850px,
+    var(--clr-dark-blue),
+    var(--clr-charcoal) 55%
+  );
+  color: var(--clr-white);
+}
+
+.main {
+  margin-top: var(--navbar-height-1);
+  flex-grow: 1;
+
+  @include media.layout(phone) {
+    margin-top: var(--navbar-height-mobile);
+  }
+}

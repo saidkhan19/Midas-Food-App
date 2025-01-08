@@ -1,0 +1,213 @@
+@use "../../../styles/mixins";
+@use "../../../styles/media";
+
+.topNavigation {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: var(--navbar-height-1);
+  transition: height 0.3s ease-out, background 0.3s ease-out;
+
+  &Scrolled {
+    height: var(--navbar-height-2);
+    background-color: var(--clr-black);
+  }
+
+  @include media.layout(phone) {
+    height: var(--navbar-height-mobile);
+  }
+}
+
+.topNavigationContainer {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  @include mixins.mainContainer;
+}
+
+.column {
+  flex: 1;
+  display: flex;
+
+  &:first-child > * {
+    margin-right: auto;
+  }
+
+  &:last-child > * {
+    margin-left: auto;
+  }
+
+  @include media.layout(tablet-large) {
+    &:first-child {
+      flex-grow: 0;
+    }
+  }
+
+  @include media.layout(phone) {
+    justify-content: center;
+    &:first-child {
+      flex-grow: 1;
+    }
+  }
+}
+
+.logo {
+  @include media.layout(phone) {
+    height: 16px;
+    width: 88px;
+  }
+}
+
+.menuList {
+  margin-right: 15px;
+  display: flex;
+  gap: 25px;
+
+  > li {
+    display: flex;
+    align-items: center;
+  }
+
+  @include media.layout(phone) {
+    margin-right: 6px;
+  }
+}
+
+.iconButton {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.iconButton,
+.iconLink {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 35px;
+  aspect-ratio: 1;
+  color: var(--clr-white);
+  transition: color 200ms ease-out;
+
+  &:hover {
+    color: var(--clr-accent);
+  }
+}
+
+.search {
+  display: flex;
+
+  &Input {
+    height: 40px;
+    width: 175px;
+    border: none;
+    outline: none;
+    border-radius: 0;
+    padding-inline: 15px;
+  }
+
+  &Button {
+    width: 40px;
+    background-color: var(--clr-white);
+    color: var(--clr-black);
+
+    &:hover {
+      color: var(--clr-black);
+    }
+  }
+
+  @include media.layout(phone) {
+    width: 100%;
+
+    &Input {
+      flex-grow: 1;
+    }
+  }
+}
+
+.menuButton {
+  height: 16px;
+  margin-left: 81px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--clr-white);
+
+  &Text {
+    font-size: 12px;
+    text-transform: uppercase;
+    transition: color 200ms ease-out;
+  }
+
+  &[aria-expanded="true"] &Text {
+    color: var(--clr-accent);
+  }
+
+  @include media.layout(phone) {
+    margin-left: 0;
+
+    &Text {
+      /* Hide text on phone, make it sr-only */
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+  }
+}
+
+.menuBurger {
+  width: 37px;
+
+  &Line {
+    width: 100%;
+    height: 2px;
+    background-color: var(--clr-white);
+    transition: background 200ms ease-out, opacity 200ms ease-out,
+      transform 300ms ease-out;
+
+    &:first-child {
+      transform: translateY(-5px);
+    }
+    &:last-child {
+      transform: translateY(5px);
+    }
+  }
+
+  &[data-open="true"] &Line {
+    background-color: var(--clr-accent);
+
+    &:first-child {
+      transform: translateY(2px) rotate(45deg);
+    }
+    &:last-child {
+      transform: translateY(-2px) rotate(-45deg);
+    }
+    &:nth-child(2) {
+      opacity: 0;
+    }
+  }
+}
+
+.menuOverlay {
+  display: none;
+  position: absolute;
+  width: 100vw;
+  height: calc(100vh - 100%);
+  left: 0;
+  top: 100%;
+  z-index: 10;
+  background-color: rgba($color: #000000, $alpha: 0.8);
+  backdrop-filter: blur(25px);
+
+  overflow: hidden scroll;
+}

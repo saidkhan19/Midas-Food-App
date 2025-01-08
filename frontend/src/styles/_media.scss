@@ -1,0 +1,19 @@
+$phone: 767px;
+$tablet-small: 1023px;
+$tablet-large: 1439px;
+
+@mixin layout($size) {
+  @if $size == phone {
+    @media (max-width: $phone) {
+      @content;
+    }
+  } @else if $size == tablet-small {
+    @media (max-width: $tablet-small) {
+      @content;
+    }
+  } @else if $size == tablet-large {
+    @media (max-width: $tablet-large) {
+      @content;
+    }
+  }
+}
