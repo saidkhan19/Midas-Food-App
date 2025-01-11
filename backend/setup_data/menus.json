@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Горячие блюда",
+    "slug": "hot-meals"
+  },
+  {
+    "name": "Супы",
+    "slug": "soup"
+  },
+  {
+    "name": "Хинкали",
+    "slug": "khinkali"
+  },
+  {
+    "name": "Холодные закуски",
+    "slug": "cold-snacks"
+  },
+  {
+    "name": "Салаты",
+    "slug": "salads"
+  },
+  {
+    "name": "Соусы",
+    "slug": "sauce"
+  },
+  {
+    "name": "Свежая выпечка",
+    "slug": "bakery"
+  },
+  {
+    "name": "Десерты",
+    "slug": "desserts"
+  },
+  {
+    "name": "Напитки",
+    "slug": "beverages"
+  }
+]
