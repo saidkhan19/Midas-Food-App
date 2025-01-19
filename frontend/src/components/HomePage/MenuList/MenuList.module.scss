@@ -1,0 +1,128 @@
+@use "../../../styles/mixins";
+@use "../../../styles/media";
+@use "../shared/homepage";
+
+.menuListContainer {
+  margin-bottom: 160px;
+}
+
+.header {
+  margin-bottom: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  @include mixins.mainContainer;
+}
+
+.carousel {
+  @include mixins.mainContainer;
+  padding-right: 0;
+}
+
+.menuControlGroup {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+
+  button {
+    width: 56px;
+    aspect-ratio: 1;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--clr-white);
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+
+    &[disabled] {
+      color: var(--clr-ghost-50);
+    }
+  }
+
+  @include media.layout(phone) {
+    gap: 20px;
+
+    button {
+      width: 39px;
+    }
+  }
+}
+
+.menuCard {
+  display: block;
+  position: relative;
+  text-decoration: none;
+  color: var(--clr-white);
+  // max-width: 233px;
+  // height: 314px;
+  aspect-ratio: 0.742;
+  font-size: 20px;
+
+  -webkit-user-drag: none;
+  user-select: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+
+  &Meals {
+    background-color: var(--clr-black);
+    transition: background 200ms ease-out;
+  }
+
+  &Promotions {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--clr-red);
+
+    &Percent {
+      font-size: 74px;
+      color: var(--clr-black);
+    }
+  }
+
+  &Image {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &Title {
+    display: inline-block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  &Meals:hover {
+    background-color: var(--clr-dark-blue);
+
+    .menuCardTitle {
+      text-decoration: underline;
+    }
+  }
+
+  @include media.layout(phone) {
+    &PromotionsPercent {
+      font-size: 12.5vw;
+    }
+  }
+}
+
+.menuListItem {
+  --padding-right: 20px;
+  // max-width: calc(233px + var(--padding-right));
+  padding-right: var(--padding-right);
+
+  @include media.layout(phone) {
+    --padding-right: 10px;
+  }
+}

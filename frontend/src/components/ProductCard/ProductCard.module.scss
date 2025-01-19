@@ -1,0 +1,98 @@
+@use "../../styles/media";
+
+.productCard {
+  display: block;
+  text-decoration: none;
+  color: var(--clr-white);
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: left center;
+  }
+}
+
+.productTitle {
+  height: 50px;
+  margin-block: 10px;
+  font-weight: 500;
+  font-size: 20px;
+  word-break: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  @include media.layout(phone) {
+    font-size: 14px;
+    line-height: 16px;
+    height: 32px;
+  }
+}
+
+.productDescription {
+  margin-top: 10px;
+  height: 54px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 18px;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* number of lines to show */
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+
+  @include media.layout(phone) {
+    display: none;
+  }
+}
+
+.productCardFooterType1 {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.productCardFooterType2 {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+
+  @include media.layout(phone) {
+    gap: 27px;
+  }
+}
+
+.productCardButton {
+  width: 130px;
+  height: 42px;
+  color: var(--clr-accent);
+  border: 1px solid var(--clr-accent);
+  background-color: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  @include media.layout(phone) {
+    width: 73px;
+    height: 39px;
+  }
+}
+
+.productPrice {
+  font-size: 23px;
+  font-weight: 800;
+
+  @include media.layout(phone) {
+    font-size: 17px;
+  }
+}
+
+.productPriceSecondary {
+  font-size: 18px;
+  font-weight: 500;
+}

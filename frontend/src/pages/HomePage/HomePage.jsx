@@ -1,9 +1,14 @@
+import HomepageHero from "../../components/HomePage/HomepageHero/HomepageHero";
+import PopularMeals from "../../components/HomePage/PopularMeals/PopularMeals";
+import MenuList from "../../components/HomePage/MenuList/MenuList";
+
 const HomePage = () => {
   return (
-    <div>
-      HomePage
-      <img src="/HeroImg.jpg" alt="" />
-    </div>
+    <>
+      <HomepageHero />
+      <PopularMeals />
+      <MenuList />
+    </>
   );
 };
 

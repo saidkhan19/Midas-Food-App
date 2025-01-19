@@ -9,6 +9,7 @@ const RootLayout = () => {
     <div className={styles.container}>
       <MainNavigation />
       <main className={styles.main}>
+        <h1 className="sr-only">Ресторан Midas, Доставка готовой еды.</h1>
         <Outlet />
       </main>
       <Footer />
