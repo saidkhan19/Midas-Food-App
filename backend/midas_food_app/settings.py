@@ -75,6 +75,10 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'midas_food_app.wsgi.application'
 
+REST_FRAMEWORK = {
+    'COERCE_DECIMAL_TO_STRING': False,
+}
+
 
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases

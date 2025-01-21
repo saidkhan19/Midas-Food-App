@@ -5,6 +5,8 @@ import styles from "./HomepageHero.module.scss";
 import { formatCurrency, formatToGrams } from "../../../../utils/format";
 import Chip from "../../UI/Chip/Chip";
 import AddToCartButton from "../../features/AddToCartButton/AddToCartButton";
+import Spinner from "../../UI/Spinner/Spinner";
+import ErrorElement from "../ErrorElement/ErrorElement";
 
 const HomepageHero = () => {
   const { data } = useLoaderData();
@@ -29,8 +31,8 @@ const HomepageHero = () => {
         </address>
       </div>
       <div className={styles.mainFeaturedProduct}>
-        <Suspense>
-          <Await resolve={data} errorElement={<p>Error loading</p>}>
+        <Suspense fallback={<Spinner />}>
+          <Await resolve={data} errorElement={<ErrorElement />}>
             {(loadedData) => {
               const product = loadedData.featured_meals.main;
               product.details = product.meal_types[0];

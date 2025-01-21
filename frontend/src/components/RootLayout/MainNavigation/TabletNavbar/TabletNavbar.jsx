@@ -1,25 +1,17 @@
 import { Link } from "react-router";
 
 import styles from "./TabletNavbar.module.scss";
-import bakeryImg from "../../../../assets/images/navbar/bakery.png";
-import beveragesImg from "../../../../assets/images/navbar/beverages.png";
-import coldSnacksImg from "../../../../assets/images/navbar/cold-snacks.png";
-import dessertsImg from "../../../../assets/images/navbar/desserts.png";
-import hotMealsImg from "../../../../assets/images/navbar/hot-meals.png";
-import khinkaliImg from "../../../../assets/images/navbar/khinkali.png";
-import saladsImg from "../../../../assets/images/navbar/salads.png";
-import sauceImg from "../../../../assets/images/navbar/sauce.png";
-import soupImg from "../../../../assets/images/navbar/soup.png";
 
+import catalog from "../../../../constants/catalog";
 import MenuOverlayLayout from "../MenuOverlayLayout";
 
 const TabletNavbar = () => {
   return (
     <MenuOverlayLayout>
       <div className={styles.navbarContainer}>
-        <Link className={styles.navbarPromotions}>
+        <Link to={catalog.promotions.path} className={styles.navbarPromotions}>
           <div className={styles.navbarPromotionsPercent}>30%</div>
-          <p>Акции 🔥</p>
+          <p>{catalog.promotions.name} 🔥</p>
           <div className={styles.navbarPromotionsPercent}>20%</div>
         </Link>
 
@@ -30,21 +22,27 @@ const TabletNavbar = () => {
             </div>
             <ul className={styles.navbarSublist}>
               <li>
-                <Link to="/123" className={styles.navbarLink}>
-                  <img src={hotMealsImg} alt="Hot Meals" />
-                  <span>Горячие блюда</span>
+                <Link to={catalog.hotMeals.path} className={styles.navbarLink}>
+                  <img
+                    src={catalog.hotMeals.nav_image}
+                    alt={catalog.hotMeals.name}
+                  />
+                  <span>{catalog.hotMeals.name}</span>
                 </Link>
               </li>
               <li>
-                <Link className={styles.navbarLink}>
-                  <img src={soupImg} alt="Soup" />
-                  <span>Супы</span>
+                <Link to={catalog.soup.path} className={styles.navbarLink}>
+                  <img src={catalog.soup.nav_image} alt={catalog.soup.name} />
+                  <span>{catalog.soup.name}</span>
                 </Link>
               </li>
               <li>
-                <Link className={styles.navbarLink}>
-                  <img src={khinkaliImg} alt="Khinkali" />
-                  <span>Хинкали</span>
+                <Link to={catalog.khinkali.path} className={styles.navbarLink}>
+                  <img
+                    src={catalog.khinkali.nav_image}
+                    alt={catalog.khinkali.name}
+                  />
+                  <span>{catalog.khinkali.name}</span>
                 </Link>
               </li>
             </ul>
@@ -55,42 +53,57 @@ const TabletNavbar = () => {
             </div>
             <ul className={styles.navbarSublist}>
               <li>
-                <Link className={styles.navbarLink}>
-                  <img src={coldSnacksImg} alt="Cold Snacks" />
-                  <span>Холодные закуски</span>
+                <Link
+                  to={catalog.coldSnacks.path}
+                  className={styles.navbarLink}
+                >
+                  <img
+                    src={catalog.coldSnacks.nav_image}
+                    alt={catalog.coldSnacks.name}
+                  />
+                  <span>{catalog.coldSnacks.name}</span>
                 </Link>
               </li>
               <li>
-                <Link className={styles.navbarLink}>
-                  <img src={saladsImg} alt="Salad" />
-                  <span>Салаты</span>
+                <Link to={catalog.salads.path} className={styles.navbarLink}>
+                  <img
+                    src={catalog.salads.nav_image}
+                    alt={catalog.salads.name}
+                  />
+                  <span>{catalog.salads.name}</span>
                 </Link>
               </li>
               <li>
-                <Link className={styles.navbarLink}>
-                  <img src={sauceImg} alt="Sauce" />
-                  <span>Соусы</span>
+                <Link to={catalog.sauce.path} className={styles.navbarLink}>
+                  <img src={catalog.sauce.nav_image} alt={catalog.sauce.name} />
+                  <span>{catalog.sauce.name}</span>
                 </Link>
               </li>
             </ul>
           </li>
           <div>{/* Empty space for grid */}</div>
           <li>
-            <Link className={styles.navbarLink}>
-              <img src={bakeryImg} alt="Bakery" />
-              <span>Свежая выпечка</span>
+            <Link to={catalog.bakery.path} className={styles.navbarLink}>
+              <img src={catalog.bakery.nav_image} alt={catalog.bakery.name} />
+              <span>{catalog.bakery.name}</span>
             </Link>
           </li>
           <li>
-            <Link className={styles.navbarLink}>
-              <img src={dessertsImg} alt="Dessert" />
-              <span>Десерты</span>
+            <Link to={catalog.desserts.path} className={styles.navbarLink}>
+              <img
+                src={catalog.desserts.nav_image}
+                alt={catalog.desserts.name}
+              />
+              <span>{catalog.desserts.name}</span>
             </Link>
           </li>
           <li>
-            <Link className={styles.navbarLink}>
-              <img src={beveragesImg} alt="Beverage" />
-              <span>Напитки</span>
+            <Link to={catalog.beverages.path} className={styles.navbarLink}>
+              <img
+                src={catalog.beverages.nav_image}
+                alt={catalog.beverages.name}
+              />
+              <span>{catalog.beverages.name}</span>
             </Link>
           </li>
         </ul>

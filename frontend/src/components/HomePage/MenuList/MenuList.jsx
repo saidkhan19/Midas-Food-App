@@ -3,16 +3,11 @@ import { Link } from "react-router";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 
-import styles from "./MenuList.module.scss";
 import ArrowLeftIcon from "../../../assets/icons/slider-arrow-left.svg?react";
 import ArrowRightIcon from "../../../assets/icons/slider-arrow-right.svg?react";
-import HotMealsImg from "../../../assets/images/menu/hot-meals.png";
-import SoupImg from "../../../assets/images/menu/soup.png";
-import KhinkaliImg from "../../../assets/images/menu/khinkali.png";
-import ColdSnacksImg from "../../../assets/images/menu/cold-snacks.png";
-import SaladsImg from "../../../assets/images/menu/salads.png";
-import BakeryImg from "../../../assets/images/menu/bakery.png";
-import DessertsImg from "../../../assets/images/menu/desserts.png";
+import styles from "./MenuList.module.scss";
+
+import catalog from "../../../constants/catalog";
 import MenuCard from "./MenuCard";
 
 const responsive = {
@@ -20,21 +15,25 @@ const responsive = {
     breakpoint: { max: 4000, min: 1440 },
     items: 6,
     partialVisibilityGutter: 10,
+    slidesToSlide: 4,
   },
   tabletLarge: {
     breakpoint: { max: 1439, min: 1024 },
     items: 4,
     partialVisibilityGutter: 30,
+    slidesToSlide: 4,
   },
   tabletSmall: {
     breakpoint: { max: 1023, min: 768 },
     items: 3,
     partialVisibilityGutter: 30,
+    slidesToSlide: 3,
   },
   mobile: {
     breakpoint: { max: 767, min: 0 },
     items: 2,
     partialVisibilityGutter: 30,
+    slidesToSlide: 2,
   },
 };
 
@@ -100,22 +99,53 @@ const MenuList = () => {
           beforeChange={handleBeforeChange}
         >
           <Link
-            to="#"
+            to={catalog.promotions.path}
             className={`${styles.menuCard} ${styles.menuCardPromotions}`}
           >
             <span className={styles.menuCardPromotionsPercent}>30%</span>
-            <span>Акции 🔥</span>
+            <span>{catalog.promotions.name} 🔥</span>
             <span className={styles.menuCardPromotionsPercent}>20%</span>
           </Link>
-          <MenuCard link="#" label="Горячие блюда" img={HotMealsImg} />
-          <MenuCard link="#" label="Супы" img={SoupImg} />
-          <MenuCard link="#" label="Хинкали" img={KhinkaliImg} />
-          <MenuCard link="#" label="Холодные закуски" img={ColdSnacksImg} />
-          <MenuCard link="#" label="Салаты" img={SaladsImg} />
-          <MenuCard link="#" label="Соусы" />
-          <MenuCard link="#" label="Свежая выпечка" img={BakeryImg} />
-          <MenuCard link="#" label="Десерты" img={DessertsImg} />
-          <MenuCard link="#" label="Напитки" />
+          <MenuCard
+            link={catalog.hotMeals.path}
+            label={catalog.hotMeals.name}
+            img={catalog.hotMeals.background_image}
+          />
+          <MenuCard
+            link={catalog.soup.path}
+            label={catalog.soup.name}
+            img={catalog.soup.background_image}
+          />
+          <MenuCard
+            link={catalog.khinkali.path}
+            label={catalog.khinkali.name}
+            img={catalog.khinkali.background_image}
+          />
+          <MenuCard
+            link={catalog.coldSnacks.path}
+            label={catalog.coldSnacks.name}
+            img={catalog.coldSnacks.background_image}
+          />
+          <MenuCard
+            link={catalog.salads.path}
+            label={catalog.salads.name}
+            img={catalog.salads.background_image}
+          />
+          <MenuCard link={catalog.sauce.path} label={catalog.sauce.name} />
+          <MenuCard
+            link={catalog.bakery.path}
+            label={catalog.bakery.name}
+            img={catalog.bakery.background_image}
+          />
+          <MenuCard
+            link={catalog.desserts.path}
+            label={catalog.desserts.name}
+            img={catalog.desserts.background_image}
+          />
+          <MenuCard
+            link={catalog.beverages.path}
+            label={catalog.beverages.name}
+          />
         </Carousel>
       </div>
     </section>

@@ -1,6 +1,7 @@
 @use "../../styles/media";
 
 .productCard {
+  position: relative;
   display: block;
   text-decoration: none;
   color: var(--clr-white);
@@ -95,4 +96,26 @@
 .productPriceSecondary {
   font-size: 18px;
   font-weight: 500;
+
+  @include media.layout(phone) {
+    font-size: 15px;
+  }
+}
+
+.promotionsLabel {
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--clr-red);
+  border-bottom-left-radius: 10px;
+
+  svg {
+    width: 40px;
+    height: 40px;
+  }
 }

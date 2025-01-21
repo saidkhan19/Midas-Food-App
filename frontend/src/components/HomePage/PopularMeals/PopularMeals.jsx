@@ -2,29 +2,41 @@ import { Suspense } from "react";
 import { Await, useLoaderData } from "react-router";
 
 import styles from "./PopularMeals.module.scss";
-import ProductCard from "../../ProductCard/ProductCard";
+import ErrorElement from "../ErrorElement/ErrorElement";
+import Spinner from "../../UI/Spinner/Spinner";
+import ProductList from "../../ProductList/ProductList";
+
+const Fallback = () => {
+  return (
+    <div className={styles.fallbackContainer}>
+      <Spinner />
+    </div>
+  );
+};
+
+const Error = () => {
+  return (
+    <div className={styles.fallbackContainer}>
+      <ErrorElement />
+    </div>
+  );
+};
 
 const PopularMeals = () => {
   const { data } = useLoaderData();
 
   return (
     <section className={styles.popularsContainer}>
-      <h2 className={styles.sectionHeader}>
+      <h2 className={`${styles.sectionHeader} ${styles.mb_40}`}>
         Популярные
         <br />
         блюда
       </h2>
-      <ul className={styles.popularsList}>
-        <Suspense>
-          <Await resolve={data} errorElement={<p>Error loading</p>}>
-            {(loadedData) =>
-              loadedData.popular_meals.map((meal) => (
-                <ProductCard meal={meal} key={meal.id} />
-              ))
-            }
-          </Await>
-        </Suspense>
-      </ul>
+      <Suspense fallback={<Fallback />}>
+        <Await resolve={data} errorElement={<Error />}>
+          {(loadedData) => <ProductList meals={loadedData.popular_meals} />}
+        </Await>
+      </Suspense>
     </section>
   );
 };

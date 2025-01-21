@@ -3,25 +3,14 @@
 @use "../shared/homepage";
 
 .popularsContainer {
+  padding-bottom: 140px;
   @include mixins.mainContainer;
 }
 
-.popularsList {
-  padding-top: 40px;
-  padding-bottom: 140px;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 40px 20px;
+.mb_40 {
+  margin-bottom: 40px;
+}
 
-  @include media.layout(tablet-large) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  @include media.layout(tablet-small) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  @include media.layout(phone) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.fallbackContainer {
+  height: 400px;
 }

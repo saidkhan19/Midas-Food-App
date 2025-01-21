@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.db import models
 from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator, MaxValueValidator
@@ -62,7 +64,7 @@ class MealType(models.Model):
     @property
     def final_price(self):
         if self.discount and self.discount.is_active:
-            return self.price * (1 - self.discount.percent / 100)
+            return self.price * Decimal(1 - self.discount.percent / 100)
         return self.price
 
 
