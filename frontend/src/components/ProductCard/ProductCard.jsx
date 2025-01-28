@@ -6,18 +6,10 @@ import SaleIcon from "../../assets/icons/sale.svg?react";
 import { formatCurrency, formatToGrams } from "../../../utils/format";
 import Chip from "../UI/Chip/Chip";
 import AddToCartButton from "../features/AddToCartButton/AddToCartButton";
-
-const getLowestPrice = (meals) =>
-  meals.reduce(
-    (price, curr) => (price < curr.final_price ? price : curr.final_price),
-    meals[0].final_price
-  );
-
-const getHighestPrice = (meals) =>
-  meals.reduce(
-    (price, curr) => (price > curr.final_price ? price : curr.final_price),
-    meals[0].final_price
-  );
+import {
+  getLowestPriceMealType,
+  getHighestPriceMealType,
+} from "../../../utils/meals";
 
 const ProductCard = ({ meal }) => {
   const weight = meal.meal_types[0].weight;
@@ -39,11 +31,11 @@ const ProductCard = ({ meal }) => {
         <div className={styles.productCardFooterType1}>
           <span>
             <span className={styles.productPriceSecondary}>
-              {formatCurrency(getLowestPrice(meal.meal_types))} -
+              {formatCurrency(getLowestPriceMealType(meal.meal_types))} -
             </span>
             <br />
             <span className={styles.productPrice}>
-              {formatCurrency(getHighestPrice(meal.meal_types))}
+              {formatCurrency(getHighestPriceMealType(meal.meal_types))}
             </span>
           </span>
           <button className={styles.productCardButton}>

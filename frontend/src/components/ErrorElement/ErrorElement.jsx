@@ -1,5 +1,5 @@
 import styles from "./ErrorElement.module.scss";
-import ErrorIcon from "../../../assets/icons/error.svg?react";
+import ErrorIcon from "../../assets/icons/error.svg?react";
 
 const ErrorElement = () => {
   return (

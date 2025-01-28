@@ -1,9 +1,9 @@
+@use "../../../styles/shared";
 @use "../../../styles/media";
 
 .sectionHeader {
+  @extend .header;
   margin-left: 33.67%;
-  font-size: 80px;
-  font-weight: 500;
 
   @include media.layout(tablet-large) {
     margin-left: 25.1%;
@@ -11,9 +11,5 @@
 
   @include media.layout(tablet-small) {
     margin-left: 0;
-  }
-
-  @include media.layout(phone) {
-    font-size: 40px;
   }
 }

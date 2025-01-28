@@ -1,7 +1,9 @@
 import RootLayout from "./pages/RootLayout/RootLayout";
 import ErrorPage from "./pages/ErrorPage/ErrorPage";
 import HomePage from "./pages/HomePage/HomePage";
-import { loader as homepageLoader } from "./pages/HomePage/loader";
+import { loader as homepageLoader } from "./pages/HomePage/services";
+import Catalog from "./pages/Catalog/Catalog";
+import { loader as catalogLoader } from "./pages/Catalog/services";
 
 export default [
   {
@@ -16,7 +18,8 @@ export default [
       },
       {
         path: ":menuName",
-        element: <HomePage />,
+        element: <Catalog />,
+        loader: catalogLoader,
       },
     ],
   },

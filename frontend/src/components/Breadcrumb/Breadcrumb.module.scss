@@ -1,0 +1,21 @@
+.breadcrumb {
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.link {
+  text-decoration: none;
+  font-size: 13px;
+  color: var(--clr-white);
+
+  &Active {
+    @extend .link;
+    color: var(--clr-gray-blue);
+  }
+}
+
+.separator {
+  display: inline-block;
+  margin-inline: 10px;
+  font-size: 13px;
+}

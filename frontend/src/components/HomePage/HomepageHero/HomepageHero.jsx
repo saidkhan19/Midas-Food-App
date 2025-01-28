@@ -6,7 +6,7 @@ import { formatCurrency, formatToGrams } from "../../../../utils/format";
 import Chip from "../../UI/Chip/Chip";
 import AddToCartButton from "../../features/AddToCartButton/AddToCartButton";
 import Spinner from "../../UI/Spinner/Spinner";
-import ErrorElement from "../ErrorElement/ErrorElement";
+import ErrorElement from "../../ErrorElement/ErrorElement";
 
 const HomepageHero = () => {
   const { data } = useLoaderData();

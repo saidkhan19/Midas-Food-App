@@ -1,0 +1,15 @@
+@use "./mixins";
+@use "./media";
+
+.headerContainer {
+  @include mixins.mainContainer;
+}
+
+.header {
+  font-size: 80px;
+  font-weight: 500;
+
+  @include media.layout(phone) {
+    font-size: 40px;
+  }
+}
