@@ -4,8 +4,11 @@ import HomePage from "./pages/HomePage/HomePage";
 import { loader as homepageLoader } from "./pages/HomePage/services";
 import Catalog from "./pages/Catalog/Catalog";
 import { loader as catalogLoader } from "./pages/Catalog/services";
+import MealDetail from "./pages/MealDetail/MealDetail";
+import { loader as mealDetailLoader } from "./pages/MealDetail/services";
+// import { queryClient } from "./queryClient";
 
-export default [
+export const routes = [
   {
     path: "/",
     element: <RootLayout />,
@@ -20,6 +23,11 @@ export default [
         path: ":menuName",
         element: <Catalog />,
         loader: catalogLoader,
+      },
+      {
+        path: ":menuName/:mealId",
+        element: <MealDetail />,
+        loader: mealDetailLoader,
       },
     ],
   },

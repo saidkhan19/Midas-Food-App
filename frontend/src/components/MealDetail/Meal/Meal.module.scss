@@ -1,0 +1,151 @@
+@use "../../../styles/mixins";
+@use "../../../styles/media";
+@use "../../../styles/shared";
+
+.container {
+  padding-top: 45px;
+  padding-bottom: 150px;
+  @include mixins.mainContainer;
+  & {
+    padding-inline: 0;
+  }
+}
+
+.mealDetailContainer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  @include media.layout(tablet-small) {
+    flex-direction: column;
+    gap: 37px;
+  }
+}
+
+.mealImage {
+  position: relative;
+  // width: 738px;
+  width: 46%;
+  aspect-ratio: 1.3794;
+  object-fit: cover;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: -5px;
+    display: block;
+    width: 158px;
+    height: 184px;
+    background: 0 0 / contain no-repeat
+      url("../../../assets/images/decorations/dots_small.svg");
+    z-index: 10;
+  }
+
+  @include media.layout(tablet-small) {
+    width: 100%;
+
+    &::before {
+      width: 100px;
+      height: 120px;
+    }
+  }
+}
+
+.mealDetail {
+  width: 50%;
+  padding-inline: var(--container-padding);
+
+  &Header {
+    margin-bottom: 10px;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--clr-gray-blue);
+    letter-spacing: 1px;
+  }
+
+  @include media.layout(tablet-small) {
+    width: 100%;
+  }
+}
+
+.mealTypes {
+  margin-bottom: 40px;
+}
+
+.mealType {
+  margin-bottom: 10px;
+  padding: 29px 35px 29px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 45px;
+  background-color: var(--clr-black);
+
+  > * {
+    flex-shrink: 0;
+  }
+
+  &Description {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    margin-right: auto;
+    font-size: 20px;
+    flex-shrink: 1;
+    word-break: break-all;
+  }
+
+  &Price {
+    @extend .productPrice;
+    width: 100px;
+    text-align: end;
+  }
+
+  @include media.layout(tablet-large) {
+    padding: 29px 15px 29px 20px;
+    gap: 30px;
+  }
+
+  @include media.layout(phone) {
+    padding: 10px 17px 10px 11px;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+
+    &Description {
+      flex-basis: 100%;
+      flex-shrink: 0;
+      flex-direction: row;
+      font-size: 15px;
+
+      &Text {
+        order: 2;
+      }
+    }
+
+    &Price {
+      width: 60px;
+    }
+  }
+}
+
+.mealDescriptionText {
+  max-width: 70%;
+  font-size: 16px;
+  line-height: 1.5;
+
+  @include media.layout(tablet-small) {
+    max-width: 90%;
+  }
+}
+
+.fallback {
+  height: 500px;
+}

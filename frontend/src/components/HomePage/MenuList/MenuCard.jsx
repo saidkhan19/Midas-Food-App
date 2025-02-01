@@ -10,4 +10,5 @@ const MenuCard = ({ link, label, img }) => {
     </Link>
   );
 };
+
 export default MenuCard;

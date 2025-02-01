@@ -3,9 +3,9 @@ import CartIcon from "../../../assets/icons/cart.svg?react";
 
 const AddToCartButton = () => {
   return (
-    <button className={styles.button} title="Add to cart">
+    <button className={styles.button} title="Добавить в корзину">
       <CartIcon />
-      <span className="sr-only">Add to cart</span>
+      <span className="sr-only">Добавить в корзину</span>
     </button>
   );
 };

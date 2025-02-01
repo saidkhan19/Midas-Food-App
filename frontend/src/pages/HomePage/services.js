@@ -3,7 +3,7 @@ import config from "../../config";
 const loader = async () => {
   const loadData = async () => {
     const response = await fetch(
-      `${config.backendURL}/api/homepage?popular_limit=12`
+      `${config.backendURL}/api/homepage/?popular_limit=12`
     );
 
     if (!response.ok) {

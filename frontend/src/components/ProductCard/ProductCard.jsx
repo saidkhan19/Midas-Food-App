@@ -17,7 +17,7 @@ const ProductCard = ({ meal }) => {
   const discountedMeal = meal.meal_types.find((meal) => meal.discount);
 
   return (
-    <Link to="123" className={styles.productCard}>
+    <Link to={`/${meal.menu}/${meal.id}`} className={styles.productCard}>
       {discountedMeal && (
         <div className={styles.promotionsLabel}>
           <SaleIcon />

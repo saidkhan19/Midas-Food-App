@@ -8,7 +8,7 @@ const loader = ({ params }) => {
     );
 
     if (!response.ok) {
-      throw new Response({ message: "Could not load homepage data." }, 500);
+      throw new Response({ message: "Could not load meals." }, 500);
     }
     return await response.json();
   };

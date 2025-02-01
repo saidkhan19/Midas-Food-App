@@ -6,7 +6,7 @@ from rest_framework.exceptions import ValidationError
 from rest_framework import generics
 
 from .models import Menu, Meal, FeaturedMeal
-from .serializers import MealSerializer, FeaturedMealSerializer
+from .serializers import MealSerializer, MealDetailSerializer, FeaturedMealSerializer, MealItemSerializer
 
 
 class HomepageView(APIView):
@@ -53,6 +53,25 @@ class MealListView(generics.ListAPIView):
         if not Menu.objects.filter(slug=menu).exists():
             raise ValidationError(detail="Invalid menu name.")
         return super().list(request, *args, **kwargs)
+
+    def get_queryset(self):
+        menu = self.kwargs.get('menu')
+        return Meal.objects.filter(menu__slug=menu).prefetch_related('meal_types')
+
+
+class PromotionsListView(generics.ListAPIView):
+    serializer_class = MealSerializer
+    queryset = Meal.objects.filter(
+        meal_types__discount__isnull=False).prefetch_related('meal_types').distinct()
+
+
+class MealItemListView(generics.ListAPIView):
+    serializer_class = MealItemSerializer
+    queryset = Meal.objects.all().prefetch_related('meal_types')
+
+
+class MealDetailView(generics.RetrieveAPIView):
+    serializer_class = MealDetailSerializer
 
     def get_queryset(self):
         menu = self.kwargs.get('menu')

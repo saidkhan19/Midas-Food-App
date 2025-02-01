@@ -26,12 +26,37 @@ class MealTypeSerializer(serializers.ModelSerializer):
         return f"-{obj.discount.percent}%" if obj.discount else ""
 
 
-class MealSerializer(serializers.ModelSerializer):
+class MealDetailSerializer(serializers.ModelSerializer):
     meal_types = MealTypeSerializer(many=True, read_only=True)
+    menu = serializers.SlugField(source="menu.slug", read_only=True)
 
     class Meta:
         model = Meal
-        fields = ['id', 'name', 'description', 'image', 'meal_types']
+        fields = [
+            'id',
+            'name',
+            'description',
+            'image',
+            'menu',
+            'meal_types',
+        ]
+
+
+class MealSerializer(MealDetailSerializer):
+    class Meta:
+        model = Meal
+        fields = ['id', 'name', 'description', 'image', 'menu', 'meal_types']
+
+
+class MealItemSerializer(MealDetailSerializer):
+    types = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Meal
+        fields = ['id', 'name', 'types']
+
+    def get_types(self, obj):
+        return [t.description for t in obj.meal_types.all()]
 
 
 class FeaturedMealSerializer(serializers.ModelSerializer):

@@ -13,3 +13,12 @@
     font-size: 40px;
   }
 }
+
+.productPrice {
+  font-size: 23px;
+  font-weight: 800;
+
+  @include media.layout(phone) {
+    font-size: 17px;
+  }
+}
