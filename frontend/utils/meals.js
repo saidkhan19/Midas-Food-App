@@ -21,3 +21,28 @@ export const getCartTotal = (cartItems, promocode) => {
 
   return total;
 };
+
+export const searchMeals = (meals, searchText) => {
+  const target = searchText.toLowerCase();
+  let results = [];
+  let set = new Set();
+
+  for (let meal of meals) {
+    if (meal.name.toLowerCase().includes(target)) {
+      results.push({ ...meal });
+      set.add(meal.id);
+    }
+  }
+
+  for (let meal of meals) {
+    for (let text of meal.types) {
+      if (set.has(meal.id)) break;
+      if (text.toLowerCase().includes(target)) {
+        results.push({ ...meal });
+        set.add(meal.id);
+      }
+    }
+  }
+
+  return results;
+};

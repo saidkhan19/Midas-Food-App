@@ -97,6 +97,7 @@
 }
 
 .search {
+  position: relative;
   display: flex;
 
   &Input {
@@ -115,6 +116,24 @@
 
     &:hover {
       color: var(--clr-black);
+    }
+  }
+
+  &Results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    &Item {
+      border-bottom: 1px solid var(--clr-white);
+      background-color: var(--clr-black);
+
+      a {
+        padding: 10px;
+        display: inline-block;
+        font-size: 14px;
+        text-decoration: none;
+      }
     }
   }
 

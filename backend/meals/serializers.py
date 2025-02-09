@@ -53,7 +53,7 @@ class MealItemSerializer(MealDetailSerializer):
 
     class Meta:
         model = Meal
-        fields = ['id', 'name', 'types']
+        fields = ['id', 'menu', 'name', 'types']
 
     def get_types(self, obj):
         return [t.description for t in obj.meal_types.all()]
