@@ -1,20 +1,29 @@
 import { Link } from "react-router";
+import { useDispatch } from "react-redux";
 
 import styles from "./ProductCard.module.scss";
 import SaleIcon from "../../assets/icons/sale.svg?react";
 
+import { cartActions } from "../../store/cart";
 import { formatCurrency, formatToGrams } from "../../../utils/format";
 import Chip from "../UI/Chip/Chip";
-import AddToCartButton from "../features/AddToCartButton/AddToCartButton";
+import AddToCartButton from "../UI/AddToCartButton/AddToCartButton";
 import {
   getLowestPriceMealType,
   getHighestPriceMealType,
 } from "../../../utils/meals";
 
 const ProductCard = ({ meal }) => {
+  const dispatch = useDispatch();
+
   const weight = meal.meal_types[0].weight;
   const multiple = meal.meal_types.length > 1;
   const discountedMeal = meal.meal_types.find((meal) => meal.discount);
+
+  const handleAddItem = (e) => {
+    e.preventDefault();
+    dispatch(cartActions.addItem({ id: meal.meal_types[0].id, quantity: 1 }));
+  };
 
   return (
     <Link to={`/${meal.menu}/${meal.id}`} className={styles.productCard}>
@@ -47,7 +56,7 @@ const ProductCard = ({ meal }) => {
           <span className={styles.productPrice}>
             {formatCurrency(meal.meal_types[0].final_price)}
           </span>
-          <AddToCartButton />
+          <AddToCartButton onClick={handleAddItem} />
         </div>
       )}
     </Link>

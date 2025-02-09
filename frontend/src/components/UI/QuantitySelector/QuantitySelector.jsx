@@ -7,16 +7,18 @@ import styles from "./QuantitySelector.module.scss";
 const MIN = 1;
 const MAX = 99999;
 
-const QuantitySelector = ({ value, setValue }) => {
+const QuantitySelector = ({ value, setValue, onIncrement, onDecrement }) => {
   const [isFocused, setIsFocused] = useState(false);
   const inputRef = useRef();
 
   const onIncrease = () => {
-    setValue((prevQty) => (prevQty < MAX ? prevQty + 1 : prevQty));
+    if (onIncrement) onIncrement();
+    else setValue((prevQty) => (prevQty < MAX ? prevQty + 1 : prevQty));
   };
 
   const onDecrease = () => {
-    setValue((prevQty) => (prevQty > MIN ? prevQty - 1 : prevQty));
+    if (onDecrement) onDecrement();
+    else setValue((prevQty) => (prevQty > MIN ? prevQty - 1 : prevQty));
   };
 
   const handleInputChange = (event) => {

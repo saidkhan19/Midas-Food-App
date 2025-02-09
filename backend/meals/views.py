@@ -1,12 +1,22 @@
+from datetime import datetime
+
 from django.db.models import Count
 from django.core.cache import cache
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.exceptions import ValidationError
+from rest_framework.mixins import ListModelMixin
+from rest_framework import status
 from rest_framework import generics
 
-from .models import Menu, Meal, FeaturedMeal
-from .serializers import MealSerializer, MealDetailSerializer, FeaturedMealSerializer, MealItemSerializer
+from .models import Menu, Meal, FeaturedMeal, PromoCode
+from .serializers import (
+    MealSerializer,
+    MealDetailSerializer,
+    FeaturedMealSerializer,
+    MealItemSerializer,
+    PromoCodeSerializer,
+)
 
 
 class HomepageView(APIView):
@@ -76,3 +86,38 @@ class MealDetailView(generics.RetrieveAPIView):
     def get_queryset(self):
         menu = self.kwargs.get('menu')
         return Meal.objects.filter(menu__slug=menu).prefetch_related('meal_types')
+
+
+class SelectedMealView(ListModelMixin, generics.GenericAPIView):
+    serializer_class = MealSerializer
+
+    def post(self, request, *args, **kwargs):
+        return self.list(request, *args, **kwargs)
+
+    def get_queryset(self):
+        product_ids = self.request.data.get('product_ids', [])
+        return Meal.objects.filter(meal_types__id__in=product_ids).prefetch_related('meal_types').distinct()
+
+
+class RetrievePromocode(APIView):
+    def post(self, request):
+        promocode_value = self.request.data.get("promocode", "")
+        promocode = PromoCode.objects.filter(value=promocode_value).first()
+
+        if not promocode or not self.is_valid(promocode):
+            return Response({"error": "Промокод не существует."}, status=status.HTTP_404_NOT_FOUND)
+
+        serializer = PromoCodeSerializer(
+            promocode, context={'request': request}
+        )
+
+        return Response(serializer.data)
+
+    def is_valid(self, promocode: PromoCode):
+        if not promocode.is_active:
+            return False
+
+        timezone = promocode.valid_until.tzinfo
+        present = datetime.now(timezone)
+
+        return promocode.valid_until >= present

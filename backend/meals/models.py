@@ -2,7 +2,9 @@ from decimal import Decimal
 
 from django.db import models
 from django.contrib.auth.models import User
-from django.core.validators import MinValueValidator, MaxValueValidator
+from django.core.validators import MinValueValidator, MaxValueValidator, MinLengthValidator
+
+from .utils import generate_promocode
 
 
 class Menu(models.Model):
@@ -83,7 +85,12 @@ class FeaturedMeal(models.Model):
 
 
 class PromoCode(models.Model):
-    value = models.CharField(max_length=50, unique=True)
+    value = models.CharField(
+        max_length=50,
+        unique=True,
+        default=generate_promocode,
+        validators=[MinLengthValidator(4)]
+    )
     discount = models.ForeignKey(
         Discount,
         on_delete=models.CASCADE,

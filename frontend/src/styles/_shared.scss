@@ -12,6 +12,14 @@
   @include media.layout(phone) {
     font-size: 40px;
   }
+
+  &Chip {
+    display: inline-block;
+    margin-left: 10px;
+    color: var(--clr-accent);
+    font-size: 0.625em;
+    vertical-align: top;
+  }
 }
 
 .productPrice {

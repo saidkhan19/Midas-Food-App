@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 import LogoIcon from "../../../assets/Logo.svg?react";
 import ProfileIcon from "../../../assets/icons/profile.svg?react";
-import CartIcon from "../../../assets/icons/cart.svg?react";
+
 import styles from "./MainNavigation.module.scss";
 
 import useWindowSize from "../../../hooks/useWindowSize";
@@ -11,6 +11,7 @@ import MenuSearchbox from "./MenuSearchbox";
 import DesktopNavbar from "./DesktopNavbar/DesktopNavbar";
 import TabletNavbar from "./TabletNavbar/TabletNavbar";
 import PhoneNavbar from "./PhoneNavbar/PhoneNavbar";
+import CartLink from "./CartLink";
 
 const MainNavigation = () => {
   const windowSize = useWindowSize();
@@ -58,9 +59,7 @@ const MainNavigation = () => {
               </button>
             </li>
             <li>
-              <Link to="cart" className={styles.iconLink}>
-                <CartIcon />
-              </Link>
+              <CartLink />
             </li>
           </menu>
         </div>

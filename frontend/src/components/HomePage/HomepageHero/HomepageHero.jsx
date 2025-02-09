@@ -1,14 +1,17 @@
 import { Suspense } from "react";
 import { Await, useLoaderData } from "react-router";
+import { useDispatch } from "react-redux";
 
 import styles from "./HomepageHero.module.scss";
+import { cartActions } from "../../../store/cart";
 import { formatCurrency, formatToGrams } from "../../../../utils/format";
 import Chip from "../../UI/Chip/Chip";
-import AddToCartButton from "../../features/AddToCartButton/AddToCartButton";
+import AddToCartButton from "../../UI/AddToCartButton/AddToCartButton";
 import Spinner from "../../UI/Spinner/Spinner";
 import ErrorElement from "../../ErrorElement/ErrorElement";
 
 const HomepageHero = () => {
+  const dispatch = useDispatch();
   const { data } = useLoaderData();
 
   return (
@@ -52,7 +55,16 @@ const HomepageHero = () => {
                       <span className={styles.productPrice}>
                         {formatCurrency(product.details.price)}
                       </span>
-                      <AddToCartButton />
+                      <AddToCartButton
+                        onClick={() =>
+                          dispatch(
+                            cartActions.addItem({
+                              id: product.details.id,
+                              quantity: 1,
+                            })
+                          )
+                        }
+                      />
                     </p>
                   </div>
                 </>
@@ -80,7 +92,16 @@ const HomepageHero = () => {
                       <span className={styles.productPrice}>
                         {formatCurrency(product.details.price)}
                       </span>
-                      <AddToCartButton />
+                      <AddToCartButton
+                        onClick={() =>
+                          dispatch(
+                            cartActions.addItem({
+                              id: product.details.id,
+                              quantity: 1,
+                            })
+                          )
+                        }
+                      />
                     </p>
                   </div>
                 </>

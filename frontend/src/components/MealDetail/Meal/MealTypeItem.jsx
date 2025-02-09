@@ -1,13 +1,20 @@
 import { useState } from "react";
+import { useDispatch } from "react-redux";
 
 import styles from "./Meal.module.scss";
+import { cartActions } from "../../../store/cart";
 import { formatCurrency, formatToGrams } from "../../../../utils/format";
 import Chip from "../../UI/Chip/Chip";
-import AddToCartButton from "../../features/AddToCartButton/AddToCartButton";
+import AddToCartButton from "../../UI/AddToCartButton/AddToCartButton";
 import QuantitySelector from "../../UI/QuantitySelector/QuantitySelector";
 
 const MealTypeItem = ({ mealType }) => {
   const [quantity, setQuantity] = useState(1);
+  const dispatch = useDispatch();
+
+  const handleAddToCart = () => {
+    dispatch(cartActions.addItem({ id: mealType.id, quantity }));
+  };
 
   return (
     <li className={styles.mealType}>
@@ -21,7 +28,7 @@ const MealTypeItem = ({ mealType }) => {
       <span className={styles.mealTypePrice}>
         {formatCurrency(mealType.final_price * quantity)}
       </span>
-      <AddToCartButton />
+      <AddToCartButton onClick={handleAddToCart} />
     </li>
   );
 };

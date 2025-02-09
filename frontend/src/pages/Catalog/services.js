@@ -4,7 +4,7 @@ import config from "../../config";
 const loader = ({ params }) => {
   const loadData = async () => {
     const response = await fetch(
-      `${config.backendURL}/api/menu/${params.menuName}`
+      `${config.backendURL}/api/menu/${params.menuName}/`
     );
 
     if (!response.ok) {

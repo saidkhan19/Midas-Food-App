@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Meal, MealType, FeaturedMeal, Discount
+from .models import Meal, MealType, FeaturedMeal, PromoCode
 
 
 class MealTypeSerializer(serializers.ModelSerializer):
@@ -66,3 +66,11 @@ class FeaturedMealSerializer(serializers.ModelSerializer):
     class Meta:
         model = FeaturedMeal
         fields = ['main', 'secondary']
+
+
+class PromoCodeSerializer(serializers.ModelSerializer):
+    discount = serializers.IntegerField(source="discount.percent")
+
+    class Meta:
+        model = PromoCode
+        fields = ['value', 'discount']

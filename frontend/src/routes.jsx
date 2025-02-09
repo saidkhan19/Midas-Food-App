@@ -6,7 +6,7 @@ import Catalog from "./pages/Catalog/Catalog";
 import { loader as catalogLoader } from "./pages/Catalog/services";
 import MealDetail from "./pages/MealDetail/MealDetail";
 import { loader as mealDetailLoader } from "./pages/MealDetail/services";
-// import { queryClient } from "./queryClient";
+import Cart from "./pages/Cart/Cart";
 
 export const routes = [
   {
@@ -18,6 +18,10 @@ export const routes = [
         index: true,
         element: <HomePage />,
         loader: homepageLoader,
+      },
+      {
+        path: "cart",
+        element: <Cart />,
       },
       {
         path: ":menuName",
